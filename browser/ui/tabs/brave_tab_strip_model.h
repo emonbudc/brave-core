@@ -11,15 +11,19 @@
 #include <utility>
 #include <vector>
 
+#include "base/auto_reset.h"
 #include "base/callback_list.h"
 #include "base/containers/span.h"
+#include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
+#include "brave/browser/ui/tabs/tree_tab_drag_hint.h"
 #include "brave/components/tabs/public/brave_tab_strip_collection.h"
 #include "chrome/browser/ui/tabs/tab_enums.h"
 #include "chrome/browser/ui/tabs/tab_strip_model.h"
 #include "chrome/browser/ui/tabs/tab_strip_model_observer.h"
 #include "components/prefs/pref_member.h"
 
+class BraveTreeTabStripCollectionDelegate;
 class TreeTabModel;
 class TreeTabSessionManager;
 
@@ -103,6 +107,18 @@ class BraveTabStripModel : public TabStripModel {
   void SetTreeTabSubtreeSelectedOnPress(tabs::TabHandle handle);
   std::optional<tabs::TabHandle> TakeTreeTabSubtreeSelectedOnPress();
 
+  // Sets the hint used to decide the nesting level of tabs moved by
+  // MoveSelectedTabsTo() calls while the returned object is alive. The hint is
+  // reset when it goes out of scope. Returns std::nullopt (and does nothing)
+  // when tree tabs are disabled.
+  [[nodiscard]] std::optional<base::AutoReset<std::optional<TreeTabDragTarget>>>
+  ScopedTreeTabDragTarget(TreeTabDragTarget target);
+
+  // Returns true if the selected tabs are already nested in the current tree as
+  // |target| requests, i.e. where MoveSelectedTabsTo() would place them with
+  // |target| set. Used to tell whether another move is needed.
+  bool IsTreeTabDragTargetSatisfied(const TreeTabDragTarget& target);
+
   // TabStripModel:
   using TabStripModel::DetachTabsAndCollectionsForInsertion;
   std::vector<std::variant<std::unique_ptr<DetachedTab>,
@@ -154,6 +170,10 @@ class BraveTabStripModel : public TabStripModel {
       tree_tab_node_moved_subscription_;
   std::unique_ptr<base::CallbackListSubscription>
       tree_tab_node_children_changed_subscription_;
+
+  // Owned by |contents_data_|. Non-null only while tree tabs are built.
+  // Keep this the last member.
+  raw_ptr<BraveTreeTabStripCollectionDelegate> tree_tab_delegate_ = nullptr;
 };
 
 #endif  // BRAVE_BROWSER_UI_TABS_BRAVE_TAB_STRIP_MODEL_H_

@@ -52,3 +52,13 @@ substitutions:
             }
 
             public boolean \g<1>ChromiumImpl(Activity activity) {
+  - description: |-
+      Translate Brave's launcher aliases to ChromeTabbedActivity.
+
+      Like the upstream .Main alias, a task opened from a Brave launcher icon
+      reports the alias as its base activity.
+    regex:
+      pattern: |-
+        TextUtils.equals(baseActivity, ChromeTabbedActivity.MAIN_LAUNCHER_ACTIVITY_NAME)
+      replace: |-
+        org.chromium.chrome.browser.app_icon.BraveAppIconManager.isLauncherEntry(baseActivity)

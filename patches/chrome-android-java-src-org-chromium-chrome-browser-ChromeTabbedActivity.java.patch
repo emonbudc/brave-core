@@ -1,7 +1,20 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-index 6ac6f52e9adf6919302b6649c9cca8660fbdd7a7..d19ca1dca834ca66ad45bd8393794c3161802998 100644
+index 6ac6f52e9adf6919302b6649c9cca8660fbdd7a7..50a11f8cabffe10da1731aab35fe3da164c65972 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+@@ -459,10 +459,10 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+     public static final String MAIN_LAUNCHER_ACTIVITY_NAME = "com.google.android.apps.chrome.Main";
+ 
+     public static final Set<String> TABBED_MODE_COMPONENT_NAMES =
+-            Set.of(
++            org.chromium.chrome.browser.app_icon.BraveAppIconManager.withBraveLauncherAliases(Set.of(
+                     ChromeTabbedActivity.class.getName(),
+                     ChromeTabbedActivity2.class.getName(),
+-                    MAIN_LAUNCHER_ACTIVITY_NAME);
++                    MAIN_LAUNCHER_ACTIVITY_NAME));
+ 
+     public static final String HISTOGRAM_DRAGGED_TAB_OPENED_NEW_WINDOW =
+             "Android.MultiWindowMode.DraggedTabOpenedNewWindow";
 @@ -1009,6 +1009,14 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
  
                          private void closeIfNoTabsAndHomepageEnabled(

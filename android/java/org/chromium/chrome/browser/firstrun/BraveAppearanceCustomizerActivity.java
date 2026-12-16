@@ -77,6 +77,8 @@ public class BraveAppearanceCustomizerActivity extends AsyncInitializationActivi
     private boolean mBottomToolbarEnabled;
     private boolean mToolbarShortcutEnabled;
     private @AdaptiveToolbarButtonVariant int mToolbarShortcut;
+    // The toolbar shortcut settings are profile prefs, so they are only read once native is up.
+    private boolean mToolbarShortcutLoaded;
 
     @Override
     protected void triggerLayoutInflation() {
@@ -100,8 +102,6 @@ public class BraveAppearanceCustomizerActivity extends AsyncInitializationActivi
         mBottomToolbarEnabled =
                 ChromeSharedPreferences.getInstance()
                         .readBoolean(BravePreferenceKeys.BRAVE_BOTTOM_TOOLBAR_ENABLED_KEY, true);
-        mToolbarShortcutEnabled = BraveAdaptiveToolbarPrefs.isCustomizationPreferenceEnabled();
-        mToolbarShortcut = BraveAdaptiveToolbarPrefs.getCustomizationSetting();
 
         // Restores the choices and the page after a configuration change such as a rotation.
         final Bundle savedState = getSavedInstanceState();
@@ -109,9 +109,11 @@ public class BraveAppearanceCustomizerActivity extends AsyncInitializationActivi
             mAddressBarOnTop = savedState.getBoolean(KEY_ADDRESS_BAR_ON_TOP, mAddressBarOnTop);
             mBottomToolbarEnabled =
                     savedState.getBoolean(KEY_BOTTOM_TOOLBAR_ENABLED, mBottomToolbarEnabled);
-            mToolbarShortcutEnabled =
-                    savedState.getBoolean(KEY_TOOLBAR_SHORTCUT_ENABLED, mToolbarShortcutEnabled);
-            mToolbarShortcut = savedState.getInt(KEY_TOOLBAR_SHORTCUT, mToolbarShortcut);
+            if (savedState.containsKey(KEY_TOOLBAR_SHORTCUT)) {
+                mToolbarShortcutEnabled = savedState.getBoolean(KEY_TOOLBAR_SHORTCUT_ENABLED);
+                mToolbarShortcut = savedState.getInt(KEY_TOOLBAR_SHORTCUT);
+                mToolbarShortcutLoaded = true;
+            }
             // Saved as a layout rather than an index, as the steps can change after a recreation.
             mRestoredPageIndex = Math.max(0, mSteps.indexOf(savedState.getInt(KEY_STEP)));
         }
@@ -151,6 +153,12 @@ public class BraveAppearanceCustomizerActivity extends AsyncInitializationActivi
 
         final Profile profile =
                 assumeNonNull(getProfileProviderSupplier().get()).getOriginalProfile();
+        if (!mToolbarShortcutLoaded) {
+            mToolbarShortcutEnabled =
+                    BraveAdaptiveToolbarPrefs.isCustomizationPreferenceEnabled(profile);
+            mToolbarShortcut = BraveAdaptiveToolbarPrefs.getCustomizationSetting(profile);
+            mToolbarShortcutLoaded = true;
+        }
         // The toolbar shortcuts to hide, follow the same checks performed in
         // AdaptiveToolbarSettingsFragment class.
         final Set<Integer> unavailable = new HashSet<>();
@@ -228,12 +236,14 @@ public class BraveAppearanceCustomizerActivity extends AsyncInitializationActivi
 
         // Like settings, save only on change, so an untouched step keeps the default shortcut,
         // which depends on the window size.
+        final Profile profile =
+                assumeNonNull(getProfileProviderSupplier().get()).getOriginalProfile();
         if (mToolbarShortcutEnabled
-                != BraveAdaptiveToolbarPrefs.isCustomizationPreferenceEnabled()) {
-            AdaptiveToolbarPrefs.saveToolbarSettingsToggleState(mToolbarShortcutEnabled);
+                != BraveAdaptiveToolbarPrefs.isCustomizationPreferenceEnabled(profile)) {
+            AdaptiveToolbarPrefs.saveToolbarSettingsToggleState(profile, mToolbarShortcutEnabled);
         }
-        if (mToolbarShortcut != BraveAdaptiveToolbarPrefs.getCustomizationSetting()) {
-            AdaptiveToolbarPrefs.saveToolbarButtonManualOverride(mToolbarShortcut);
+        if (mToolbarShortcut != BraveAdaptiveToolbarPrefs.getCustomizationSetting(profile)) {
+            AdaptiveToolbarPrefs.saveToolbarButtonManualOverride(profile, mToolbarShortcut);
         }
     }
 
@@ -247,8 +257,10 @@ public class BraveAppearanceCustomizerActivity extends AsyncInitializationActivi
         outState.putInt(KEY_STEP, mSteps.get(pageIndex));
         outState.putBoolean(KEY_ADDRESS_BAR_ON_TOP, mAddressBarOnTop);
         outState.putBoolean(KEY_BOTTOM_TOOLBAR_ENABLED, mBottomToolbarEnabled);
-        outState.putBoolean(KEY_TOOLBAR_SHORTCUT_ENABLED, mToolbarShortcutEnabled);
-        outState.putInt(KEY_TOOLBAR_SHORTCUT, mToolbarShortcut);
+        if (mToolbarShortcutLoaded) {
+            outState.putBoolean(KEY_TOOLBAR_SHORTCUT_ENABLED, mToolbarShortcutEnabled);
+            outState.putInt(KEY_TOOLBAR_SHORTCUT, mToolbarShortcut);
+        }
     }
 
     @Override

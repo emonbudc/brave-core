@@ -239,6 +239,7 @@
 -TtcPageContextProtocolBrowserTest.*
 -TtcProtocolBrowserTest.*
 -TtcSpeakerStateBrowserTest.*
+-YieldScreenshotBrowserTest.*
 -ZeroStateSuggestionsBFCacheConfusionBrowserTest.BFCacheRegressionTest
 
 # #soda-no-languages
@@ -393,6 +394,8 @@
 -MultistepFilterDisabledBrowserTest.ServiceNotCreatedWhenFeatureDisabled
 -MultistepFilterOptimizationGuideBrowserTest.*
 -OrganizerPanelUIBrowserTest.GetProfileLoadTimeData
+-OtherDeviceTabsSubMenuModel14DayExpiryTest.*
+-OtherDeviceTabsSubMenuModelDisambiguationTest.*
 -OtherDeviceTabsSubMenuModelFlagOffTest.*
 -OtherDeviceTabsSubMenuModelPolicyTest.*
 -OtherDeviceTabsSubMenuModelTest.*
@@ -407,6 +410,8 @@
 -ProfilePickerDeviceSignalsDisclaimerBrowserTest.*
 -ProfilePickerDeviceSignalsDisclaimerEditProfileBrowserTest.*
 -RecentTabsSubMenuModelWithoutOtherDeviceTabsInAppMenuTest.OtherDevicesAvailability
+-RemoteActorManualEntryDialogBrowserTest.ControllerExtractsPrimaryAccountEmailAndSubmits
+-RemoteActorManualEntryDialogBrowserTest.ControllerOmitsEmailWhenAccountCannotDisplayEmail
 -SaveCardBubbleViewsFullFormBrowserTest.CardholderNameUpdate_*/*
 -SaveCardBubbleViewsFullFormBrowserTest.Upload_*/*
 -SendTabToSelfBubbleDialogTest.InvokeUi_ShowVerifyPromo
@@ -438,6 +443,8 @@
 -SyncConfirmationUIDialogPixelTest.InvokeUi_default/*
 -SyncConfirmationUIWindowPixelTest.InvokeUi_default/*
 -TabContextDecryptionTokenBinder*BrowserTest.*
+-ToolbarAvatarThumbnailBrowserTest.AccountPhotoAfterRestart
+-ToolbarAvatarThumbnailBrowserTest.PRE_AccountPhotoAfterRestart
 
 # #google-signin-disabled
 # Google signin is disabled
@@ -599,7 +606,7 @@
 -ManifestV3WebRequestServiceWorkerAutoPreloadTest.DeclarativeNetRequestNavigation/EnabledAllowDNR
 
 # #p3a-infobar-count
-# These tests fail because they expect the infobar count to be 1, but we
+# These tests fail because they expect a given number of infobars, but we
 # display an additional confirmation infobar for P3A
 -All/DefaultBrowserInfoBarManagerBrowserTest.DestroyingWithoutCloseAllDetachesFromTabs/*
 -All/DefaultBrowserInfoBarManagerBrowserTest.DismissRecordsTheInteractionAndPrefs/*
@@ -621,6 +628,7 @@
 -HeadlessModeInfobarBrowserTest.InfoBarsCanBeDisabled/*
 -InfoBarContainerPriorityTest.*
 -InfoBarContainerSplitTabTest.InfobarsAreIndependentInSplitTabs
+-InfoBarContainerViewBrowserTest.AnimatedAddDoesNotFlashVisibleBeforeLayout
 -InfoBarRefreshViewBrowserTest.InfoBarBackgroundColorUpdatesOnThemeChange
 -InfoBarViewBrowserTest.AlertAccessibleEvent
 -InfoBarViewBrowserTest.ThemeAppliesToContentContainerLabels
@@ -1525,6 +1533,7 @@
 -DiceBrowserTestWithSyncOptinScreen.SkipsHistorySyncScreenOnUnexpectedEntryPoint
 -DiceBrowsingDataRemoverBrowserTest.*
 -DiceIframeBrowserTest.*
+-DiceIframeEnableSyncBrowserTest.*
 -DiceIframeSignoutBrowserTest.*
 -DiceLinkedAccountsBrowserTest.*
 -DiceManageAccountBrowserTest.*
@@ -1728,6 +1737,8 @@
 -SCTHashdanceBrowserTest.DoNotReportSCTFound
 -SCTHashdanceBrowserTest.HashdanceReportLimitReached
 -SCTReportingServiceBrowserTest.*
+-SafeBrowsingBlockingPageAsyncChecksTimingTestBase.CrossOriginLocationReplaceDoesNotShowPostCommitInterstitial
+-SafeBrowsingBlockingPageAsyncChecksTimingTestBase.PostCommitInterstitialAfterSameOriginLocationReplace
 -SafeBrowsingBlockingPageBackgroundHashRealTimeCheckNotSampledTest.*
 -SafeBrowsingBlockingPageBackgroundHashRealTimeCheckTest.*
 -SafeBrowsingBlockingPageHatsSurveyPlatformTestWithIsolationSetting/SafeBrowsingBlockingPageHatsSurveyPlatformTest.ReportSentToSbAndAttachedForHats/*
@@ -2558,6 +2569,8 @@
 -All/OmniboxContextMenuControllerBrowserTestWithCommand.ExecuteCommand_AiModeOpen_ReopensOnCancel/*
 -ChromeAimEligibilityService*.*
 -OmniboxAimPopupAiModeButtonBrowserTest.*
+-OmniboxAimPopupOnDemandCreationBrowserTest.WebUIContextMenuActionCreatesAimAndRunsDeferred
+-OmniboxAimPopupOnDemandCreationBrowserTest.WebUIContextMenuActionRunsWithLoadedAim
 -OmniboxContextMenuControllerBrowserTest.AddRecentTabsToMenu
 -OmniboxContextMenuControllerBrowserTest.ExecuteCommand
 -OmniboxContextMenuControllerBrowserTest.RecentTabsCheckmarkToggle
@@ -2827,6 +2840,7 @@
 # #webui-location-bar-pending
 # Temporarily filtered while we add support for features::kWebUILocationBar and
 # related features (see https://github.com/brave/brave-browser/issues/54461)
+-All/InitialWebUIUnboundAdoptionTrackedElementsBrowserTest.*
 -All/WebUIAppMenuButtonStateTest.VerifyState/*
 -All/WebUIToolbarWebViewPermissionBrowserTest.PermissionChipE2E/*
 -IncognitoClearBrowsingDataDialogWebUIAvatarOverflowTest.*
@@ -2891,6 +2905,7 @@
 -SendTabToSelfAvatarPillOverflowBrowserTest.KeepsOverflowedAvatarVisibleAcrossNavigationAndReoverflowsOnTabSwitch/Views
 -SendTabToSelfAvatarPillOverflowBrowserTest.PopsOutOverflowedAvatarAndReoverflowsOnClose/Views
 -SendTabToSelfAvatarPillPromoBrowserTest.AnchorsPromoBubbleToAvatarPillAndResetsStateOnClose/*
+-SendTabToSelfAvatarPillPromoBrowserTest.ShowsPromoBubbleFromBackgroundTabContextMenu/*
 -SendTabToSelfBubbleParameterizedTest.BubbleTriggersCorrectlyWhenNotPinned/3
 -SendTabToSelfNoTargetDeviceQrBubbleWithAvatarAnchorBrowserTest.AuthErrorFallbackAnchorsToAvatarPillAndStaysOpenOnNavigation
 -SigninViewControllerBrowserTest.ShowAccountSwitchingBubble_PreemptsAndPreemptedByInterceptionBubble
@@ -3768,6 +3783,9 @@
 # These tests fail because we override SyncAuthManager::DetermineAccountToUse.
 -GpmBrowserAuthenticatorAllUsersBrowserTest.*
 -GpmBrowserAuthenticatorBrowserTest.*
+-GpmBrowserAuthenticatorP384AssertDisabledBrowserTest.*
+-GpmBrowserAuthenticatorP384BrowserTest.*
+-GpmBrowserAuthenticatorP384DisabledBrowserTest.*
 
 # #tab-view-outlives-detached-tab
 # This test frees a detached TabModel while the tab strip still animates the
@@ -3816,9 +3834,11 @@
 -HeadlessModeCommandBrowserTestWithHeldResponse.CommandHandlerRunsNeverCompositedAtForegroundPriority
 
 # #webui-omnibox-popup-disabled
-# This test fails because we disable features::kWebUIOmniboxPopup and
+# These tests fail because we disable features::kWebUIOmniboxPopup and
 # kWebUIOmniboxAimPopup, so chrome://omnibox-popup.top-chrome/ is not available.
 -InitialWebUISharedRendererKeepProcessAliveBrowserTest.SharedLockBetweenToolbarAndOmniboxPopupAcrossZeroWindows
+-OmniboxAimPopupShareAcrossWindowsBrowserTest.MovedPageRebuildsItsApp
+-OmniboxPopupShareFullPopupAcrossWindowsBrowserTest.MovedPageRebuildsItsApp
 
 # #brave-scheme-display
 # These tests fail because Brave displays chrome:// origins as brave://.

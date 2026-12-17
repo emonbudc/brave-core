@@ -7,7 +7,7 @@ import './appearance_page_test-chromium.js'
 
 import {sendWithPromise, webUIListenerCallback} from 'chrome://resources/js/cr.js'
 import type {SettingsDropdownMenuElement, SettingsToggleButtonElement} from 'chrome://settings/settings.js'
-import {AppearanceBrowserProxyImpl, loadTimeData, PrefService, PrefsBrowserProxy} from 'chrome://settings/settings.js'
+import {AppearanceBrowserProxyImpl, loadTimeData, pageVisibility, PrefService, PrefsBrowserProxy, resetPageVisibilityForTesting} from 'chrome://settings/settings.js'
 import {assertDeepEquals, assertEquals, assertFalse, assertTrue} from 'chrome://webui-test/chai_assert.js'
 import {eventToPromise, microtasksFinished} from 'chrome://webui-test/test_util.js'
 
@@ -170,11 +170,11 @@ suite('BraveAppearanceToolbar', () => {
   let prefsProxy: TestPrefsBrowserProxy
   let toolbar: HTMLElementTagNameMap['settings-brave-appearance-toolbar']
 
+  const showHomeButtonKey = 'browser.show_home_button'
   const autocompleteKey = 'brave.autocomplete_enabled'
   const historyKey = 'brave.omnibox.history_suggestions_enabled'
 
   setup(async () => {
-    const {STRING} = chrome.settingsPrivate.PrefType
     prefsProxy = await installPrefs([
       ...boolPrefs([
         'browser.show_home_button',
@@ -194,22 +194,100 @@ suite('BraveAppearanceToolbar', () => {
         'brave.tabs.compact_horizontal_tabs',
         'brave.web_view_rounded_corners',
       ]),
-      pref('homepage', STRING, ''),
+      // The home page input only accepts a URL pref.
+      pref('homepage', chrome.settingsPrivate.PrefType.URL, ''),
     ])
-    document.body.replaceChildren()
-    toolbar = document.createElement('settings-brave-appearance-toolbar')
-    document.body.appendChild(toolbar)
-    await microtasksFinished()
+    await createToolbar()
   })
 
   teardown(() => {
     toolbar.remove()
   })
 
+  async function createToolbar() {
+    document.body.replaceChildren()
+    toolbar = document.createElement('settings-brave-appearance-toolbar')
+    document.body.appendChild(toolbar)
+    await microtasksFinished()
+  }
+
   function getHistoryCheckbox() {
     return toolbar.shadowRoot.querySelector(
         `settings-checkbox[pref-key="${historyKey}"]`)
   }
+
+  function getHomeButtonToggle() {
+    return toolbar.shadowRoot.querySelector<SettingsToggleButtonElement>(
+        `settings-toggle-button[pref-key="${showHomeButtonKey}"]`)
+  }
+
+  function getHomeButtonOptions() {
+    return toolbar.shadowRoot.querySelector<HTMLElement>('#home-button-options')
+  }
+
+  // The toolbar reads the page visibility once, when it is created.
+  async function createToolbarWithHomeButtonVisibility(visible: boolean) {
+    const original = pageVisibility
+    resetPageVisibilityForTesting({
+      appearance: {
+        bookmarksBar: true,
+        homeButton: visible,
+        hoverCard: true,
+        pageZoom: true,
+        setTheme: true,
+        sidePanel: true,
+      },
+    })
+    try {
+      await createToolbar()
+    } finally {
+      // The no-argument reset would drop Brave's own visibility overrides.
+      resetPageVisibilityForTesting(original)
+    }
+  }
+
+  test('the home button toggle is shown', () => {
+    const toggle = getHomeButtonToggle()
+    assertTrue(!!toggle)
+    assertFalse(toggle.hidden)
+  })
+
+  test('the home page options show only while the home button is on',
+       async () => {
+    assertFalse(!!getHomeButtonOptions())
+
+    prefsProxy.fakeApi.sendPrefChanges([{key: showHomeButtonKey, value: true}])
+    await microtasksFinished()
+    const options = getHomeButtonOptions()
+    assertTrue(!!options)
+    assertFalse(options.hidden)
+
+    prefsProxy.fakeApi.sendPrefChanges([{key: showHomeButtonKey, value: false}])
+    await microtasksFinished()
+    assertFalse(!!getHomeButtonOptions())
+  })
+
+  test('the home button controls are hidden when the page visibility says so',
+       async () => {
+    await createToolbarWithHomeButtonVisibility(false)
+    prefsProxy.fakeApi.sendPrefChanges([{key: showHomeButtonKey, value: true}])
+    await microtasksFinished()
+
+    const toggle = getHomeButtonToggle()
+    assertTrue(!!toggle)
+    assertTrue(toggle.hidden)
+    const options = getHomeButtonOptions()
+    assertTrue(!!options)
+    assertTrue(options.hidden)
+  })
+
+  test('the home button controls are shown when the page visibility allows it',
+       async () => {
+    await createToolbarWithHomeButtonVisibility(true)
+    const toggle = getHomeButtonToggle()
+    assertTrue(!!toggle)
+    assertFalse(toggle.hidden)
+  })
 
   test('the suggestion sources show only while autocomplete is on',
        async () => {

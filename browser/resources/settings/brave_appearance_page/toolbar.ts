@@ -11,6 +11,7 @@ import { sendWithPromise } from 'chrome://resources/js/cr.js'
 import { loadTimeData } from "../i18n_setup.js"
 import { getCss } from './toolbar.css.js'
 import { getHtml } from './toolbar.html.js'
+import {pageVisibility} from '../page_visibility.js';
 import {Route, RouteObserverMixinLit, Router} from '../router.js';
 import {routes} from '../route.js';
 
@@ -19,6 +20,13 @@ const SettingsBraveAppearanceToolbarElementBase = WebUiListenerMixinLit(RouteObs
 ))
 
 type PrefObject<T> = chrome.settingsPrivate.PrefObject<T>
+
+// Same rule as upstream's appearance page, which this toggle moved out of.
+function isHomeButtonVisible(): boolean {
+  const appearance = pageVisibility?.appearance
+  return typeof appearance === 'object' ? appearance.homeButton
+                                        : appearance !== false
+}
 
 /**
  * 'settings-brave-appearance-toolbar' is the settings page area containing
@@ -40,7 +48,6 @@ export class SettingsBraveAppearanceToolbarElement extends SettingsBraveAppearan
   static override get properties() {
     return {
       compactModeToggleEnabled_: {type: Boolean},
-      pageVisibility: {type: Object},
       showHomeButtonPref_: {type: Object},
       homepageIsNewTabPagePref_: {type: Object},
       homepagePref_: {type: Object},
@@ -51,8 +58,7 @@ export class SettingsBraveAppearanceToolbarElement extends SettingsBraveAppearan
   protected readonly isShowBraveShieldsInPageInfoEnabled_: boolean =
       loadTimeData.getBoolean('isShowBraveShieldsInPageInfoEnabled')
   protected accessor compactModeToggleEnabled_: boolean = true
-  // Never assigned by the parent page, so the home button controls stay hidden.
-  protected accessor pageVisibility: {homeButton?: boolean}|undefined
+  protected readonly homeButtonVisible_: boolean = isHomeButtonVisible()
   // Mirrored from the global PrefService, purely so this element's own
   // template can read the current values for sub-labels and conditions.
   // The controls themselves read/write via `pref-key` directly.

@@ -12,7 +12,7 @@ export function getHtml(this: SettingsBraveAppearanceToolbarElement) {
     <settings-toggle-button
       elide-label
       class="cr-row"
-      ?hidden="${!this.pageVisibility?.homeButton}"
+      ?hidden="${!this.homeButtonVisible_}"
       pref-key="browser.show_home_button"
       label="$i18n{showHomeButton}"
       sub-label="${this.getShowHomeSubLabel_(
@@ -27,7 +27,7 @@ export function getHtml(this: SettingsBraveAppearanceToolbarElement) {
           <div
             id="home-button-options"
             class="list-frame"
-            ?hidden="${!this.pageVisibility?.homeButton}"
+            ?hidden="${!this.homeButtonVisible_}"
           >
             <settings-radio-group pref-key="homepage_is_newtabpage">
               <controlled-radio-button

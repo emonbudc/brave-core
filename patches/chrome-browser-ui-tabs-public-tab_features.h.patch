@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/tabs/public/tab_features.h b/chrome/browser/ui/tabs/public/tab_features.h
-index 502b9ad24dcab17e030ace82f24afe82f19ad8cd..6caa6d4a4548d7dff07e0778ae5bff211229ac27 100644
+index 52b1dc30fe1c4ff157bd01a4d3e0af631c368cc3..c4c4a9e7df188eb808434fc6e1fb72c9745281c6 100644
 --- a/chrome/browser/ui/tabs/public/tab_features.h
 +++ b/chrome/browser/ui/tabs/public/tab_features.h
-@@ -415,7 +415,7 @@ class TabInterface;
+@@ -420,7 +420,7 @@ class TabInterface;
  class TabFeatures {
   public:
    TabFeatures();
@@ -11,7 +11,7 @@ index 502b9ad24dcab17e030ace82f24afe82f19ad8cd..6caa6d4a4548d7dff07e0778ae5bff21
  
    TabFeatures(const TabFeatures&) = delete;
    TabFeatures& operator=(const TabFeatures&) = delete;
-@@ -439,12 +439,13 @@ class TabFeatures {
+@@ -444,12 +444,13 @@ class TabFeatures {
        std::unique_ptr<TabAlertController> tab_alert_controller);
  
    // Called exactly once to initialize features.

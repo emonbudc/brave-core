@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/BUILD.gn b/chrome/browser/ui/BUILD.gn
-index d0fd50d48858c65b0b76e96af46b1a01418efda2..6158999b4c52edea0fc24d49bca4b15f4a1e9a28 100644
+index 12e4c4d4780f1554e21635a2cfe907df0617e8a9..e424719edfae08831b22ba5c58faeb0748468611 100644
 --- a/chrome/browser/ui/BUILD.gn
 +++ b/chrome/browser/ui/BUILD.gn
-@@ -1059,6 +1059,7 @@ source_set("accelerator_table") {
+@@ -1058,6 +1058,7 @@ source_set("accelerator_table") {
      "//ui/base",
    ]
    deps = [
@@ -10,7 +10,7 @@ index d0fd50d48858c65b0b76e96af46b1a01418efda2..6158999b4c52edea0fc24d49bca4b15f
      "//build:branding_buildflags",
      "//chrome/app:command_ids",
      "//chrome/browser/ui/actions:command_id_to_action_id",
-@@ -1468,8 +1469,11 @@ source_set("layout_constants") {
+@@ -1467,8 +1468,11 @@ source_set("layout_constants") {
    deps = [
      ":ui_features",
      "//base",

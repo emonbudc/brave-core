@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/android/appmenu/internal/BUILD.gn b/chrome/browser/ui/android/appmenu/internal/BUILD.gn
-index d47ee7083eae97096ddb61d149bd09326b79bef2..f6a356544e211818e48528ef3159ce73dadee046 100644
+index b932fd5d53b597fec7936fcf8a883f6b39482a47..60230ea90e26193938b0fa798313209c4f04c54b 100644
 --- a/chrome/browser/ui/android/appmenu/internal/BUILD.gn
 +++ b/chrome/browser/ui/android/appmenu/internal/BUILD.gn
 @@ -22,6 +22,7 @@ android_library("java") {

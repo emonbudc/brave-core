@@ -1,5 +1,5 @@
 diff --git a/front_end/panels/application/BUILD.gn b/front_end/panels/application/BUILD.gn
-index fe68228d274b247f82950dfbbd06d5e3049ff54b..ed0de845248f21905a093c38d5bc616d01ac0191 100644
+index 28552353163d1b98368ebebec0957963da6db9a8..968dde1afe082151dd33447139ba4d8a102aeb9b 100644
 --- a/front_end/panels/application/BUILD.gn
 +++ b/front_end/panels/application/BUILD.gn
 @@ -2,6 +2,7 @@

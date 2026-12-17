@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/unload_controller.cc b/chrome/browser/ui/unload_controller.cc
-index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa33655db78 100644
+index b486da97def98288948cbe959518d4e0a12fb7eb..a11bf5d8d2ad74c85a9c7ca9b5dbea04c52fbe22 100644
 --- a/chrome/browser/ui/unload_controller.cc
 +++ b/chrome/browser/ui/unload_controller.cc
 @@ -89,6 +89,10 @@ std::pair<bool, bool> IsLastWindow(const BrowserWindowInterface* browser) {
@@ -13,7 +13,7 @@ index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa3
          last_window = false;
  
          if (other_browser->GetProfile() == browser->GetProfile()) {
-@@ -190,6 +194,7 @@ void UnloadController::OnWindowClosing() {
+@@ -188,6 +192,7 @@ void UnloadController::OnWindowClosing() {
    if (!HandleBeforeClose()) {
      return;
    }
@@ -21,7 +21,7 @@ index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa3
  
    // Don't use GetForProfileIfExisting here, we want to force creation of the
    // session service so that user can restore what was open.
-@@ -216,6 +221,9 @@ void UnloadController::OnWindowClosing() {
+@@ -214,6 +219,9 @@ void UnloadController::OnWindowClosing() {
    if (tab_restore_service && notify_restore_service) {
      tab_restore_service->BrowserClosing(BrowserLiveTabContext::From(browser_));
    }
@@ -31,7 +31,7 @@ index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa3
  
    if (!browser_->GetTabStripModel()->empty()) {
      // Closing all the tabs results in eventually calling back to
-@@ -538,6 +546,7 @@ UnloadController::GetBrowserClosingStatus() const {
+@@ -545,6 +553,7 @@ UnloadController::GetBrowserClosingStatus() const {
  bool UnloadController::RunBeforeUnloadForShutdown(
      bool skip_beforeunload,
      const base::RepeatingCallback<void(bool)>& on_close_confirmed) {
@@ -39,7 +39,7 @@ index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa3
    cancel_download_confirmation_state_ =
        CancelDownloadConfirmationState::kResponseReceived;
    // The devtools browser gets its beforeunload events as the results of
-@@ -561,6 +570,7 @@ bool UnloadController::RunBeforeUnloadForShutdown(
+@@ -568,6 +577,7 @@ bool UnloadController::RunBeforeUnloadForShutdown(
  }
  
  void UnloadController::ResetBeforeUnloadForShutdown() {
@@ -47,7 +47,7 @@ index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa3
    cancel_download_confirmation_state_ =
        CancelDownloadConfirmationState::kNotPrompted;
    if (state_ != State::kRunningBeforeUnloadForShutdown &&
-@@ -694,6 +704,9 @@ void UnloadController::OnTabStripModelChanged(
+@@ -703,6 +713,9 @@ void UnloadController::OnTabStripModelChanged(
  }
  
  void UnloadController::TabStripEmpty() {
@@ -57,7 +57,7 @@ index ac93bad6505209009c8684db9f4589737d7dc229..73d8f9d0063660b1daa22bc096055fa3
    // Set state_ here, so that extensions, etc, do not attempt to add tabs to the
    // browser before it closes.
    if (state_ == State::kIdle) {
-@@ -1291,6 +1304,9 @@ void UnloadController::InProgressDownloadResponse(bool cancel_downloads) {
+@@ -1300,6 +1313,9 @@ void UnloadController::InProgressDownloadResponse(bool cancel_downloads) {
  }
  
  void UnloadController::FinishWarnBeforeClosing(WarnBeforeClosingResult result) {

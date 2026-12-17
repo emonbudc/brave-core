@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/chrome_layout_provider.cc b/chrome/browser/ui/views/chrome_layout_provider.cc
-index 0bd385cf84bbd1d585be42aea2709809ae746b76..eaa4e2137f0831831782c6abfcd0a7a9c0bd7ecd 100644
+index ebbc2e912788be201f0c3937f7653c934c2ded8b..a7af567c19de8a9476fda1a3d91b8b52d2bb277b 100644
 --- a/chrome/browser/ui/views/chrome_layout_provider.cc
 +++ b/chrome/browser/ui/views/chrome_layout_provider.cc
 @@ -42,6 +42,7 @@ ChromeLayoutProvider* ChromeLayoutProvider::Get() {

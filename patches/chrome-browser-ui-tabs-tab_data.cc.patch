@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/tabs/tab_data.cc b/chrome/browser/ui/tabs/tab_data.cc
-index d53b5677a88220455ee50c6d51896198f7030370..60245e732fbe147eaad796381ee79914072ee31a 100644
+index 9dcd657366adc9650585d3a515288b6a765ba5c7..0a9dc0c7acec770914523e6417aa23e13a5ad71b 100644
 --- a/chrome/browser/ui/tabs/tab_data.cc
 +++ b/chrome/browser/ui/tabs/tab_data.cc
-@@ -69,6 +69,8 @@ AgentActivityState ComputeAgentActivityState(
+@@ -86,6 +86,8 @@ ui::ImageModel ComputeAgentIcon(tabs::TabInterface* tab_interface) {
  }  // namespace
  
  TabData TabData::FromTabInterface(tabs::TabInterface* tab_interface) {
@@ -11,7 +11,7 @@ index d53b5677a88220455ee50c6d51896198f7030370..60245e732fbe147eaad796381ee79914
    TabUIHelper* const tab_ui_helper = TabUIHelper::From(tab_interface);
    tabs::TabAlertController* const tab_alert_controller =
        tabs::TabAlertController::From(tab_interface);
-@@ -121,6 +123,8 @@ TabData TabData::FromTabInterface(tabs::TabInterface* tab_interface) {
+@@ -139,6 +141,8 @@ TabData TabData::FromTabInterface(tabs::TabInterface* tab_interface) {
        collaboration_messaging ? collaboration_messaging->GetWeakPtr() : nullptr;
  
    return tab_data;

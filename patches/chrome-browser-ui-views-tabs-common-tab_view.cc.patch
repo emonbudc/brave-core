@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/tabs/common/tab_view.cc b/chrome/browser/ui/views/tabs/common/tab_view.cc
-index 017bb06d627522f26b63a333c633b7ce4a1f9c0a..56fb687481c2d4271c79ebcf628a886b9d27bed8 100644
+index 6f7f27a3fc1783f10960b7e0894612b1047c3782..5014f6fc7cacd185b96338be2e9b321e79abfb80 100644
 --- a/chrome/browser/ui/views/tabs/common/tab_view.cc
 +++ b/chrome/browser/ui/views/tabs/common/tab_view.cc
 @@ -322,6 +322,7 @@ TabView::TabView(TabCollectionNode* collection_node)
@@ -21,7 +21,7 @@ index 017bb06d627522f26b63a333c633b7ce4a1f9c0a..56fb687481c2d4271c79ebcf628a886b
    CHECK(collection_node_);
  
    auto* controller = collection_node_->GetController();
-@@ -1280,6 +1285,7 @@ void TabView::UpdateBorder() {
+@@ -1281,6 +1286,7 @@ void TabView::UpdateBorder() {
  }
  
  void TabView::UpdateColors() {

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/frame/browser_view.cc b/chrome/browser/ui/views/frame/browser_view.cc
-index 1ade9deef571cc44673fbcc15d23fd2d3e4eb01a..42d808e6f87fbc4c1c95619835b5cc1bf7027f3b 100644
+index 7a24974e5a2d24036b4482f14e01149f04291ff8..ac533b37cdc3700f9966ecc1f8e457d516394b54 100644
 --- a/chrome/browser/ui/views/frame/browser_view.cc
 +++ b/chrome/browser/ui/views/frame/browser_view.cc
 @@ -726,15 +726,15 @@ BrowserView::BrowserView(BrowserWindowInterface* browser)
@@ -30,7 +30,7 @@ index 1ade9deef571cc44673fbcc15d23fd2d3e4eb01a..42d808e6f87fbc4c1c95619835b5cc1b
  
    // This frames some/all of the top container plus infobars, contents, and
    // contents-height side panel when the toolbar-height side panel is visible.
-@@ -1889,6 +1889,16 @@ void BrowserView::OnActiveTabChanged(content::WebContents* old_contents,
+@@ -1887,6 +1887,16 @@ void BrowserView::OnActiveTabChanged(content::WebContents* old_contents,
  #else
    will_restore_focus &= GetWidget()->IsActive();
  #endif

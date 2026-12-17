@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_side_panel_ui.h b/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_side_panel_ui.h
-index 5fac04d607288c8dea520234a2f6dc5e5d1be398..b7d689d3ef32c0ede0d43ded72ed7755d4580e18 100644
+index 4213c88ae8f10b82159c248730f2e37810adb388..0ff3a0d89b1a0225e854d48e3c0941a30a41a019 100644
 --- a/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_side_panel_ui.h
 +++ b/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_side_panel_ui.h
-@@ -31,7 +31,7 @@ namespace page_image_service {
+@@ -30,7 +30,7 @@ namespace page_image_service {
  class ImageServiceHandler;
  }  // namespace page_image_service
  
@@ -11,7 +11,7 @@ index 5fac04d607288c8dea520234a2f6dc5e5d1be398..b7d689d3ef32c0ede0d43ded72ed7755
  
  // Merge nodes Side Panel IDs. Those IDs do not map to any real bookmark ID.
  extern const char kSidePanelRootBookmarkID[];
-@@ -40,26 +40,26 @@ extern const char kSidePanelOtherBookmarksID[];
+@@ -39,26 +39,26 @@ extern const char kSidePanelOtherBookmarksID[];
  extern const char kSidePanelMobileBookmarksID[];
  extern const char kSidePanelManagedBookmarksID[];
  

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/android/bottombar/BUILD.gn b/chrome/browser/ui/android/bottombar/BUILD.gn
-index be4f0e565ae47849f580fee48b067915d22e19d8..d997141703db9f54a6ca02424158f64889b1b1e1 100644
+index 5b57037dd556a68cba23079a5030e7f5ecb48630..2b23326fc032e1cc51f3632e55fb93af887814a8 100644
 --- a/chrome/browser/ui/android/bottombar/BUILD.gn
 +++ b/chrome/browser/ui/android/bottombar/BUILD.gn
 @@ -40,6 +40,7 @@ android_library("config_java") {
@@ -18,7 +18,7 @@ index be4f0e565ae47849f580fee48b067915d22e19d8..d997141703db9f54a6ca02424158f648
      "java/src/org/chromium/chrome/browser/ui/bottombar/AppMenuActionButtonBinder.java",
      "java/src/org/chromium/chrome/browser/ui/bottombar/BottomBar.java",
      "java/src/org/chromium/chrome/browser/ui/bottombar/BottomBarActionEligibility.java",
-@@ -154,6 +156,7 @@ android_library("container_java") {
+@@ -146,6 +148,7 @@ android_library("container_java") {
      ":java_resources",
      "//base:base_java",
      "//base:supplier_java",

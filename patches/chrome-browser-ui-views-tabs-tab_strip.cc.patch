@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/tabs/tab_strip.cc b/chrome/browser/ui/views/tabs/tab_strip.cc
-index 3f27d04bad5f15b7a7e5807f10c7cd4e30821fbc..5cad6f1cdd25b7c423c09076ce0601d1687757f2 100644
+index 09f3ac166f143289be3ba9368aad3953ee84670d..8d864006fa04bc9b8836989accca51710a932c62 100644
 --- a/chrome/browser/ui/views/tabs/tab_strip.cc
 +++ b/chrome/browser/ui/views/tabs/tab_strip.cc
 @@ -125,7 +125,7 @@ ui::mojom::DragEventSource EventSourceFromEvent(const ui::LocatedEvent& event) {

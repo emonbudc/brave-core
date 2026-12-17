@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/tabs/common/tab_view.h b/chrome/browser/ui/views/tabs/common/tab_view.h
-index c11d4c8c23d34c78c426090a80859a86ecf57d10..699dc1321c13ff320fb3f0eea9116e137d147db1 100644
+index 206e904da2e725b801018e6401b76ad4a351e113..c674b595f93abbd091dbf283d652304332de35a6 100644
 --- a/chrome/browser/ui/views/tabs/common/tab_view.h
 +++ b/chrome/browser/ui/views/tabs/common/tab_view.h
 @@ -27,6 +27,7 @@
@@ -10,7 +10,7 @@ index c11d4c8c23d34c78c426090a80859a86ecf57d10..699dc1321c13ff320fb3f0eea9116e13
  #include "ui/views/layout/layout_manager_base.h"
  #include "ui/views/masked_targeter_delegate.h"
  #include "ui/views/view.h"
-@@ -127,6 +128,20 @@ class TabView : public views::View,
+@@ -126,6 +127,20 @@ class TabView : public views::View,
    views::BubbleAnchor GetAnchor() override;
    views::BubbleBorder::Arrow GetAnchorPosition() const override;
  

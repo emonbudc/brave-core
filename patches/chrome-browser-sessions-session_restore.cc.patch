@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/sessions/session_restore.cc b/chrome/browser/sessions/session_restore.cc
-index 110c6d720222226d061517cf3d4eb0068c645dce..5c13eee96052917381cc76b2964fa9a37f3446f5 100644
+index c15dc296864a5ba4f49f53ef44c0c58abed03ce7..d751376dd21e0c2151c30d864fd4e7a6e53b57bd 100644
 --- a/chrome/browser/sessions/session_restore.cc
 +++ b/chrome/browser/sessions/session_restore.cc
 @@ -1075,6 +1075,7 @@ class SessionRestoreImpl : public BrowserCollectionObserver {

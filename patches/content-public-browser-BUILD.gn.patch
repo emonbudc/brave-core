@@ -1,5 +1,5 @@
 diff --git a/content/public/browser/BUILD.gn b/content/public/browser/BUILD.gn
-index 8611cfb9e247c6be669a8cc731484915ccb647df..f7329fdcea167604f09a2ed5881bf50189690cdb 100644
+index 2cac4465ead942e34551c159c915ff01627fc60e..cbb0e52e68443185e0b49951ac3b8eb99d7a6bc1 100644
 --- a/content/public/browser/BUILD.gn
 +++ b/content/public/browser/BUILD.gn
 @@ -2,6 +2,7 @@

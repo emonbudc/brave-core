@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/extensions/api/BUILD.gn b/chrome/browser/extensions/api/BUILD.gn
-index 879b0ec3385fc0e3e2afb9b9e5cbd6ca446d1491..9b140d1965b1f1e36b31876a8fd4dac81392b76b 100644
+index e12d776dcd37e1681b5a47431697fd473ae2a75c..b18521b8e2f5a44a349c800d745a068d14bc7702 100644
 --- a/chrome/browser/extensions/api/BUILD.gn
 +++ b/chrome/browser/extensions/api/BUILD.gn
-@@ -64,7 +64,7 @@ group("api_implementations") {
+@@ -62,7 +62,7 @@ group("api_implementations") {
      "//chrome/browser/extensions/api/webrtc_logging_private",
    ]
  

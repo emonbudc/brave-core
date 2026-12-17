@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/hub/internal/BUILD.gn b/chrome/browser/hub/internal/BUILD.gn
-index 670eeaba18da9c6258f3b329af200b7f0b1d5552..626bca33d4b8168af13beb5be02689312f8985d9 100644
+index e1c363e5945681098436f82cd1595fdbeb5acbb7..fc544fa2393d9e072351968a2e6f54d6d08cc037 100644
 --- a/chrome/browser/hub/internal/BUILD.gn
 +++ b/chrome/browser/hub/internal/BUILD.gn
 @@ -17,6 +17,7 @@ android_library("java") {
@@ -18,7 +18,7 @@ index 670eeaba18da9c6258f3b329af200b7f0b1d5552..626bca33d4b8168af13beb5be0268931
    deps = [
      ":java_resources",
      "//base:base_java",
-@@ -113,6 +115,7 @@ android_library("java") {
+@@ -109,6 +111,7 @@ android_library("java") {
      "//ui/edge_to_edge:java",
      "//url:url_java",
    ]

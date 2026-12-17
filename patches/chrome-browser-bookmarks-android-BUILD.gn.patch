@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/bookmarks/android/BUILD.gn b/chrome/browser/bookmarks/android/BUILD.gn
-index 1b72c127560ba8f16abd02240975c68cd5319e13..97b8b3945b7b2657a6f00bdf273b53019a517e30 100644
+index a476160e05146414b43dc6af2342bbd54d7fbc72..1df36eca580fbb87065bac8976e3565cbc3e9826 100644
 --- a/chrome/browser/bookmarks/android/BUILD.gn
 +++ b/chrome/browser/bookmarks/android/BUILD.gn
 @@ -21,6 +21,7 @@ source_set("android") {

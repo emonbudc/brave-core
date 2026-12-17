@@ -1,5 +1,5 @@
 diff --git a/front_end/panels/network/BUILD.gn b/front_end/panels/network/BUILD.gn
-index 2e1684778ef2fff00609b4367bc4826070731cfd..eb02d87e1da8a66313dd87869e98a75cd8d1e99b 100644
+index c31c61505aa2e5488725a25bcf20ac316f1d0821..f910876bdc6f5f0f6ea5caf145a8185146eaf0d1 100644
 --- a/front_end/panels/network/BUILD.gn
 +++ b/front_end/panels/network/BUILD.gn
 @@ -2,6 +2,7 @@
@@ -18,7 +18,7 @@ index 2e1684778ef2fff00609b4367bc4826070731cfd..eb02d87e1da8a66313dd87869e98a75c
  
    ts_deps = [
      "../../core/common:bundle",
-@@ -199,6 +201,7 @@ devtools_ui_module("unittests") {
+@@ -198,6 +200,7 @@ devtools_ui_module("unittests") {
      "ShowMoreDetailsWidget.test.ts",
      "SignedExchangeInfoView.test.ts",
    ]

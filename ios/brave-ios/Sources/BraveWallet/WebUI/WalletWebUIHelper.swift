@@ -83,6 +83,10 @@ public class WalletWebUIHelper: NSObject, TabObserver, WalletPageHandler {
   public func openTab(_ url: URL) {
     openTabHandler?(url)
   }
+
+  public func openCrossSiteURL(_ url: URL) {
+    openTabHandler?(url)
+  }
 }
 
 extension TabDataValues {

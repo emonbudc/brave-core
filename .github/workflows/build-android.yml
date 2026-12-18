@@ -21,20 +21,25 @@ jobs:
         run: |
           nproc; free -h; df -h /
 
-      - name: Disk খালি করা (dotnet, haskell, CodeQL, docker images)
+      - name: Disk খালি করা (সব অপ্রয়োজনীয় tool)
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL \
-                      /usr/local/lib/android /opt/ghc /usr/local/share/boost || true
+          sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache \
+                      /usr/local/lib/android /opt/ghc /usr/local/share/boost \
+                      /usr/share/swift /usr/local/share/powershell /opt/microsoft \
+                      /usr/local/julia* /opt/az /usr/share/az_* /opt/google \
+                      /usr/lib/jvm /usr/share/miniconda || true
           sudo docker image prune --all --force || true
+          sudo apt-get clean || true
           df -h /
 
+      # আগের run-এ 16G swapfile disk খেয়ে ফেলেছিল; এখন মাত্র 4G
       - name: Swap বাড়ানো (link পর্যায়ে RAM চাপ সামলাতে)
         run: |
-          sudo fallocate -l 16G /swapfile2 || true
+          sudo fallocate -l 4G /swapfile2 || true
           sudo chmod 600 /swapfile2 || true
           sudo mkswap /swapfile2 || true
           sudo swapon /swapfile2 || true
-          free -h
+          free -h; df -h /
 
       # brave-core package.json devEngines: Node >=26.13.1 <27, pnpm >=11.28.11
       # (onFail=error) — Node 22 দিলে install শুরুতেই fail করবে।
@@ -55,10 +60,12 @@ jobs:
         working-directory: /home/runner/work/src/brave
         run: pnpm install --frozen-lockfile || pnpm install
 
-      - name: Init — Chromium source নামানো (Android arm64)
+      # --no-history = shallow clone; পুরো Chromium history নামালে disk শেষ হয়ে যায়
+      # (probe run 50203415709: 79m51s-এ "No space left on device")
+      - name: Init — Chromium source নামানো (Android arm64, shallow)
         working-directory: /home/runner/work/src/brave
         run: |
-          time pnpm run init --target_os=android --target_arch=arm64
+          time pnpm run init --target_os=android --target_arch=arm64 --no-history
           df -h /; du -sh "$HOME/work" || true
 
       # Brave Android wiki: init-এর পর build dependencies বসাতে হয়
